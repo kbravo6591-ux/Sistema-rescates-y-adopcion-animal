@@ -1,4 +1,3 @@
-
 /* =========================================
    1. VARIABLES DE COLORES
 ========================================= */
@@ -17,7 +16,7 @@
 }
 
 /* =========================================
-   2. ESTILOS GENERALES
+   2. CONFIGURACIÓN GENERAL
 ========================================= */
 
 * {
@@ -26,26 +25,45 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--color-fondo);
     color: var(--color-texto);
     line-height: 1.6;
+    min-width: 320px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    transition: 0.3s;
 }
 
 /* =========================================
    3. ENCABEZADO
 ========================================= */
 
-header {
-    background: linear-gradient(135deg, #20b486,#38b6d9);
+header,
+.encabezado {
+    background: linear-gradient(
+        135deg,
+        var(--color-primario),
+        var(--color-secundario)
+    );
     color: white;
     text-align: center;
-    padding: 35px 15px;
+    padding: 30px 20px;
 }
 
 header h1 {
-    font-size: 30px;
+    font-size: 28px;
     margin-bottom: 10px;
 }
 
@@ -54,33 +72,51 @@ header p {
 }
 
 /* =========================================
-   4. MENÚ DE NAVEGACIÓN
+   4. MENÚ DE NAVEGACIÓN - FLEXBOX
 ========================================= */
 
 nav {
     background-color: var(--color-verde-oscuro);
-    padding: 15px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
 }
 
 nav a {
+    display: block;
     color: white;
     text-decoration: none;
-    margin: 0 15px;
     font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 20px;
 }
 
-nav a:hover {
-    color: #ffe082;
+nav a:hover,
+nav a:focus {
+    background-color: var(--color-primario);
+    color: white;
 }
 
 /* =========================================
    5. CONTENEDOR PRINCIPAL
 ========================================= */
 
-.contenedor {
-    width: 90%;
-    max-width: 1100px;
+.contenedor,
+main {
+    width: 92%;
+    max-width: 1200px;
     margin: 30px auto;
 }
 
@@ -88,7 +124,8 @@ nav a:hover {
    6. SECCIONES
 ========================================= */
 
-.seccion {
+.seccion,
+main section {
     background-color: var(--color-blanco);
     padding: 25px;
     margin-bottom: 25px;
@@ -97,14 +134,49 @@ nav a:hover {
     border-top: 5px solid var(--color-primario);
 }
 
-.seccion h2 {
+h2 {
     color: var(--color-verde-oscuro);
     margin-bottom: 18px;
     font-size: 23px;
 }
 
+h3 {
+    color: var(--color-primario);
+    margin-bottom: 10px;
+}
+
 /* =========================================
-   7. BOTONES
+   7. DASHBOARD - CSS GRID
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.estadistica {
+    background-color: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    border-left: 6px solid var(--color-primario);
+    text-align: center;
+}
+
+.estadistica h3 {
+    font-size: 17px;
+}
+
+.estadistica p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--color-verde-oscuro);
+}
+
+/* =========================================
+   8. BOTONES
 ========================================= */
 
 button,
@@ -129,45 +201,48 @@ input[type="submit"]:hover {
     transform: translateY(-2px);
 }
 
-button:focus,
-.btn:focus,
-input[type="submit"]:focus {
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
     outline: 3px solid #222;
     outline-offset: 3px;
 }
 
-/* Botón primario */
-
-.btn-primario,
-.btn-primary,
-.boton-primario {
-    background-color: #20b486;
+.btn-primario {
+    background-color: var(--color-primario);
 }
 
-/* Botón secundario */
-
-.btn-secundario,
-.btn-secondary,
-.boton-secundario {
-    background-color: #38b6d9;
+.btn-secundario {
+    background-color: var(--color-secundario);
 }
 
-/* Botón de peligro */
-
-.btn-peligro,
-.btn-danger,
-.boton-peligro {
-    background-color: #ed5268;
+.btn-peligro {
+    background-color: var(--color-rojo);
 }
 
 /* =========================================
-   8. FORMULARIOS
+   9. FORMULARIOS
 ========================================= */
 
 form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+    width: 100%;
+}
+
+fieldset {
+    border: 2px solid #cceee3;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    min-width: 0;
+}
+
+legend {
+    color: var(--color-verde-oscuro);
+    font-weight: bold;
+    padding: 0 10px;
 }
 
 label {
@@ -178,7 +253,9 @@ label {
 input,
 select,
 textarea {
+    display: block;
     width: 100%;
+    max-width: 100%;
     padding: 12px;
     border: 2px solid #cceee3;
     border-radius: 10px;
@@ -195,26 +272,34 @@ textarea:focus {
     box-shadow: 0 0 6px rgba(56, 182, 217, 0.35);
 }
 
+input[type="radio"],
+input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin-right: 7px;
+}
+
 textarea {
-    min-height: 100px;
+    min-height: 120px;
     resize: vertical;
 }
 
+form p {
+    margin-bottom: 8px;
+}
+
 /* =========================================
-   9. TARJETAS DE ANIMALES
+   10. TARJETAS - FLEXBOX Y GRID
 ========================================= */
 
 .contenedor-tarjetas {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
 }
 
 .card {
-    width: 250px;
-    max-width: 100%;
+    width: 100%;
     background-color: white;
     border: 2px solid #e0f2eb;
     border-radius: 18px;
@@ -231,18 +316,17 @@ textarea {
 .card img {
     display: block;
     width: 100%;
-    height: 165px;
+    height: 190px;
     object-fit: cover;
 }
 
 .card-contenido {
-    padding: 15px;
+    padding: 18px;
 }
 
 .card h3 {
-    color: var(--color-primario);
-    margin-bottom: 8px;
     font-size: 19px;
+    margin-bottom: 8px;
 }
 
 .card p {
@@ -251,7 +335,7 @@ textarea {
 }
 
 /* =========================================
-   10. ETIQUETAS DE URGENCIA
+   11. ETIQUETAS DE URGENCIA
 ========================================= */
 
 .badge {
@@ -278,8 +362,13 @@ textarea {
     color: #187443;
 }
 
+.badge-exito {
+    background-color: #d8f8e3;
+    color: #187443;
+}
+
 /* =========================================
-   11. ALERTAS
+   12. ALERTAS
 ========================================= */
 
 .alerta {
@@ -299,7 +388,7 @@ textarea {
 .alerta-error {
     background-color: #ffe0e3;
     color: #b42338;
-    border-left: 6px solid #ed5268;
+    border-left: 6px solid var(--color-rojo);
 }
 
 .alerta-advertencia {
@@ -315,10 +404,49 @@ textarea {
 }
 
 /* =========================================
-   12. PIE DE PÁGINA
+   13. TABLAS RESPONSIVAS
 ========================================= */
 
-footer {
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+caption {
+    padding: 12px;
+    font-weight: bold;
+    color: var(--color-verde-oscuro);
+}
+
+th,
+td {
+    padding: 13px;
+    border: 1px solid #dceee7;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-verde-oscuro);
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f0fbf7;
+}
+
+/* =========================================
+   14. PIE DE PÁGINA
+========================================= */
+
+footer,
+.pie {
     background-color: var(--color-verde-oscuro);
     color: white;
     text-align: center;
@@ -327,30 +455,167 @@ footer {
 }
 
 /* =========================================
-   13. DISEÑO RESPONSIVE
+   15. TABLETS - HASTA 768 PX
 ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     header h1 {
-        font-size: 22px;
+        font-size: 24px;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 6px;
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .contenedor {
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contenedor,
+    main {
         width: 94%;
     }
 
-    .seccion {
-        padding: 16px;
+    .seccion,
+    main section {
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   16. CELULARES - MENOR A 768 PX (ej. 375x812)
+========================================= */
+
+@media (max-width: 767px) {
+
+    header {
+        padding: 22px 12px;
     }
 
-    .card {
+    header h1 {
+        font-size: 20px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+    }
+
+    nav ul {
+        flex-direction: column;
         width: 100%;
-        max-width: 300px;
+    }
+
+    nav a {
+        text-align: center;
+        width: 100%;
+    }
+
+    .contenedor,
+    main {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .dashboard-grid,
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion,
+    main section {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    button,
+    .btn,
+    input[type="submit"] {
+        width: 100%;
+    }
+
+    /* Tabla responsiva en tarjetas verticales (cero scroll horizontal) */
+    .tabla-contenedor {
+        overflow-x: visible;
+    }
+
+    table {
+        min-width: 100%;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+    }
+
+    caption {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        background-color: var(--color-blanco);
+        border: 2px solid #cceee3;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        padding: 8px 12px;
+        box-shadow: var(--sombra);
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: var(--color-blanco);
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #e6f5f0;
+        padding: 10px 4px;
+        gap: 10px;
+    }
+
+    td:last-child {
+        border-bottom: none;
+        flex-wrap: wrap;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: var(--color-verde-oscuro);
+        text-align: left;
+    }
+
+    td button {
+        width: auto;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    footer,
+    .pie {
+        font-size: 13px;
     }
 }

@@ -6,41 +6,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Formulario de registro de animales rescatados">
+
     <title>Reportar Rescate - Rescate Animal</title>
 
-    <style>
-        
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
+    <header class="encabezado">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Registro de un nuevo animal rescatado.</p>
+        <p>Registro de un nuevo animal rescatado</p>
     </header>
 
     <nav aria-label="Navegación principal">
-        <a href="index.html">Inicio</a>
-        <a href="reportar.html">Reportar rescate</a>
-        <a href="rescates.html">Ver rescates</a>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="reportar.html">Reportar rescate</a></li>
+            <li><a href="rescates.html">Ver rescates</a></li>
+        </ul>
     </nav>
 
-    <main>
+    <main class="contenedor">
 
-        <h2>Formulario de ingreso de animal rescatado</h2>
+        <section class="seccion">
 
-        <form id="formularioRescate">
+            <h2>Formulario de ingreso de animal rescatado</h2>
 
-            <fieldset>
-                <legend>Datos del animal</legend>
+            <p>
+                Complete los siguientes campos para registrar
+                un nuevo animal en el sistema.
+            </p>
 
-                <p>
+            <form id="formularioRescate">
+
+                <fieldset>
+                    <legend>Datos del animal</legend>
+
                     <label for="nombre">Nombre provisional:</label>
-                    <input type="text" id="nombre" name="nombre" required>
-                </p>
+                    <input type="text" id="nombre" name="nombre"
+                           placeholder="Ingrese el nombre" required>
 
-                <p>
                     <label for="categoria">Categoría:</label>
                     <select id="categoria" name="categoria" required>
                         <option value="">Seleccione una categoría</option>
@@ -48,64 +54,65 @@
                         <option value="gato">Gatos</option>
                         <option value="fauna">Fauna silvestre</option>
                     </select>
-                </p>
 
-                <p>
                     <label for="fecha">Fecha del rescate:</label>
                     <input type="date" id="fecha" name="fecha" required>
-                </p>
 
-                <p>
                     <label for="ubicacion">Lugar donde fue encontrado:</label>
                     <input type="text" id="ubicacion" name="ubicacion"
-                           placeholder="Ejemplo: Quito, sector centro" required>
-                </p>
-            </fieldset>
+                           placeholder="Ingrese el lugar del rescate" required>
 
-            <fieldset>
-                <legend>Evaluación médica inicial</legend>
+                </fieldset>
 
-                <p>Seleccione el nivel de urgencia médica:</p>
+                <fieldset>
+                    <legend>Evaluación médica inicial</legend>
 
-                <input type="radio" id="alta" name="urgencia"
-                       value="Alta" required>
-                <label for="alta">Alta</label>
+                    <p>Seleccione el nivel de urgencia médica:</p>
 
-                <br>
+                    <div>
+                        <input type="radio" id="alta" name="urgencia"
+                               value="Alta" required>
+                        <label for="alta">Alta</label>
+                    </div>
 
-                <input type="radio" id="media" name="urgencia"
-                       value="Media">
-                <label for="media">Media</label>
+                    <div>
+                        <input type="radio" id="media" name="urgencia"
+                               value="Media">
+                        <label for="media">Media</label>
+                    </div>
 
-                <br>
+                    <div>
+                        <input type="radio" id="baja" name="urgencia"
+                               value="Baja">
+                        <label for="baja">Baja</label>
+                    </div>
 
-                <input type="radio" id="baja" name="urgencia"
-                       value="Baja">
-                <label for="baja">Baja</label>
-
-                <p>
                     <label for="descripcion">
                         Descripción del estado del animal:
                     </label>
-                </p>
 
-                <textarea id="descripcion" name="descripcion"
-                          rows="6"
-                          placeholder="Describa cómo fue encontrado el animal..."
-                          required></textarea>
+                    <textarea id="descripcion" name="descripcion"
+                              rows="6"
+                              placeholder="Describa cómo fue encontrado el animal..."
+                              required></textarea>
 
-            </fieldset>
+                </fieldset>
 
-            <p>
-                <button type="submit">Registrar información</button>
-                <button type="reset">Limpiar formulario</button>
-            </p>
+                <button type="submit" class="btn btn-primario">
+                    Registrar información
+                </button>
 
-        </form>
+                <button type="reset" class="btn btn-secundario">
+                    Limpiar formulario
+                </button>
+
+            </form>
+
+        </section>
 
     </main>
 
-    <footer>
+    <footer class="pie">
         <p>Contacto: contacto@refugiorescate.example</p>
         <p>© 2026 Sistema de Control de Rescate y Adopción Animal.</p>
         <p>Todos los animales merecen una segunda oportunidad.</p>
@@ -124,9 +131,11 @@
                 categoria: document.getElementById("categoria").value,
                 fecha: document.getElementById("fecha").value,
                 ubicacion: document.getElementById("ubicacion").value.trim(),
+
                 urgencia: document.querySelector(
                     'input[name="urgencia"]:checked'
                 ).value,
+
                 descripcion: document.getElementById("descripcion").value.trim(),
                 estado: "En evaluación"
             };
@@ -151,4 +160,3 @@
 
 </body>
 </html>
-

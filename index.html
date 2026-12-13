@@ -5,229 +5,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard del Sistema de Control de Rescate y Adopción Animal">
 
-    <meta name="description" content="Biblioteca de componentes UI para el sistema de rescate y adopción animal">
-
-    <title>UI Kit - Rescate Animal</title>
+    <title>Dashboard - Rescate Animal</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ENCABEZADO -->
     <header class="encabezado">
-
-        <h1>UI Kit - Rescate Animal</h1>
-
-        <p>Biblioteca de componentes visuales reutilizables</p>
-
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="reportar.html">Reportar animal</a>
-            <a href="rescates.html">Rescates</a>
-        </nav>
-
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        <p>Panel principal de gestión de animales rescatados</p>
     </header>
+
+    <nav aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="reportar.html">Reportar rescate</a></li>
+            <li><a href="rescates.html">Ver rescates</a></li>
+        </ul>
+    </nav>
 
     <main class="contenedor">
 
-        <!-- 1. BOTONES -->
         <section class="seccion">
-
-            <h2>1. Botones</h2>
-
-            <p>Componentes para ejecutar diferentes acciones.</p>
-
-            <button class="btn btn-primario">
-                Registrar rescate
-            </button>
-
-            <button class="btn btn-secundario">
-                Consultar información
-            </button>
-
-            <button class="btn btn-peligro">
-                Eliminar registro
-            </button>
-
+            <h2>Dashboard principal</h2>
+            <p>
+                Bienvenido al sistema de gestión de rescate y adopción animal.
+                Desde este panel puedes consultar los registros y gestionar
+                los animales rescatados.
+            </p>
         </section>
 
+        <section>
+            <h2>Resumen de animales</h2>
 
-        <!-- 2. FORMULARIOS -->
-        <section class="seccion">
+            <div class="dashboard-grid">
 
-            <h2>2. Formularios</h2>
+                <article class="estadistica">
+                    <h3>Animales rescatados</h3>
+                    <p id="totalRescatados">0</p>
+                </article>
 
-            <form>
+                <article class="estadistica">
+                    <h3>En tratamiento</h3>
+                    <p id="totalTratamiento">0</p>
+                </article>
 
-                <label for="nombre">Nombre del animal:</label>
+                <article class="estadistica">
+                    <h3>En adopción</h3>
+                    <p id="totalAdopcion">0</p>
+                </article>
 
-                <input type="text" id="nombre"
-                    placeholder="Ingrese el nombre del animal">
-
-                <label for="tipo">Tipo de animal:</label>
-
-                <select id="tipo">
-
-                    <option value="">Seleccione una opción</option>
-                    <option>Perro</option>
-                    <option>Gato</option>
-                    <option>Otro</option>
-
-                </select>
-
-                <label for="descripcion">Descripción:</label>
-
-                <input type="text" id="descripcion"
-                    placeholder="Describa el caso">
-
-                <button type="button" class="btn btn-primario">
-                    Guardar información
-                </button>
-
-            </form>
-
+            </div>
         </section>
 
-
-        <!-- 3. TARJETAS DE ANIMALES -->
         <section class="seccion">
 
-            <h2>3. Tarjetas de animales</h2>
+            <h2>Animales destacados</h2>
 
             <div class="contenedor-tarjetas">
 
-                <!-- TARJETA MAX -->
                 <article class="card">
-
-                    <img src="assets/img/Max.jpg"
-                        alt="Fotografía de Max, perro rescatado">
-
+                    <img src="assets/img/Max.jpg" alt="Perro Max rescatado">
                     <div class="card-contenido">
-
-                        <span class="badge badge-alta">
-                            Urgencia alta
-                        </span>
-
+                        <span class="badge badge-alta">Urgencia alta</span>
                         <h3>Max - Perro</h3>
-
                         <p><strong>Estado:</strong> Rescatado</p>
-
-                        <p>
-                            Animal encontrado que necesita atención veterinaria.
-                        </p>
-
-                        <button class="btn btn-primario">
-                            Ver información
-                        </button>
-
+                        <p>Animal que necesita atención veterinaria.</p>
                     </div>
-
                 </article>
 
-
-                <!-- TARJETA LUNA -->
                 <article class="card">
-
-                    <img src="assets/img/Luna.jpg"
-                        alt="Fotografía de Luna, gata rescatada">
-
+                    <img src="assets/img/Luna.jpg" alt="Gata Luna rescatada">
                     <div class="card-contenido">
-
-                        <span class="badge badge-media">
-                            Urgencia media
-                        </span>
-
+                        <span class="badge badge-media">Urgencia media</span>
                         <h3>Luna - Gata</h3>
-
                         <p><strong>Estado:</strong> En tratamiento</p>
-
-                        <p>
-                            Se encuentra bajo supervisión veterinaria.
-                        </p>
-
-                        <button class="btn btn-primario">
-                            Ver información
-                        </button>
-
+                        <p>Se encuentra bajo supervisión veterinaria.</p>
                     </div>
-
                 </article>
 
-
-                <!-- TARJETA TOBY -->
                 <article class="card">
-
-                    <img src="assets/img/Toby.jpg"
-                        alt="Fotografía de Toby, perro rescatado">
-
+                    <img src="assets/img/Toby.jpg" alt="Perro Toby rescatado">
                     <div class="card-contenido">
-
-                        <span class="badge badge-baja">
-                            Urgencia baja
-                        </span>
-
+                        <span class="badge badge-baja">Urgencia baja</span>
                         <h3>Toby - Perro</h3>
-
                         <p><strong>Estado:</strong> En adopción</p>
-
-                        <p>
-                            Se encuentra preparado para encontrar un hogar.
-                        </p>
-
-                        <button class="btn btn-primario">
-                            Ver información
-                        </button>
-
+                        <p>Se encuentra preparado para encontrar un hogar.</p>
                     </div>
-
                 </article>
 
             </div>
 
         </section>
 
-
-        <!-- 4. ALERTAS Y ESTADOS -->
         <section class="seccion">
+            <h2>Acciones del sistema</h2>
 
-            <h2>4. Alertas y estados</h2>
+            <p>Selecciona la operación que deseas realizar.</p>
 
             <p>
+                <a href="reportar.html">
+                    <button type="button" class="btn btn-primario">
+                        Registrar nuevo rescate
+                    </button>
+                </a>
 
-                <span class="badge badge-alta">
-                    Alta
-                </span>
-
-                <span class="badge badge-media">
-                    Media
-                </span>
-
-                <span class="badge badge-baja">
-                    Baja
-                </span>
-
-                <span class="badge badge-exito">
-                    Adoptado
-                </span>
-
+                <a href="rescates.html">
+                    <button type="button" class="btn btn-secundario">
+                        Consultar rescates
+                    </button>
+                </a>
             </p>
-
         </section>
 
     </main>
 
-
-    <!-- PIE DE PÁGINA -->
     <footer class="pie">
-
         <p>Sistema de Control de Rescate y Adopción Animal</p>
-
-        <p>Biblioteca UI Kit - Unidad 3</p>
-
+        <p>Universidad Técnica de Manabí - 2026</p>
     </footer>
 
-</body>
+    <script>
+        const animales = JSON.parse(
+            localStorage.getItem("animalesRescatados") || "[]"
+        );
 
+        document.getElementById("totalRescatados").textContent =
+            animales.length;
+
+        document.getElementById("totalTratamiento").textContent =
+            animales.filter(a => a.estado === "En tratamiento").length;
+
+        document.getElementById("totalAdopcion").textContent =
+            animales.filter(a => a.estado === "En adopción").length;
+    </script>
+
+</body>
 </html>

@@ -5,15 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Listado de animales rescatados">
-    <title>Rescates Registrados</title>
+    <meta name="description" content="Listado y seguimiento de animales rescatados">
+
+    <title>Rescates Registrados - Rescate Animal</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
+    <header class="encabezado">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Listado de animales rescatados.</p>
+        <p>Listado y seguimiento de animales rescatados</p>
     </header>
 
     <nav aria-label="Navegación principal">
@@ -24,80 +27,205 @@
         </ul>
     </nav>
 
-    <main>
+    <main class="contenedor">
 
-        <section>
+        <section class="seccion">
+
             <h2>Animales rescatados</h2>
 
             <p>
-                En esta sección se presentan los casos
-                registrados en el refugio.
+                En esta sección se presentan los animales
+                registrados en el sistema.
             </p>
 
-            <table>
-                <caption>Registro de animales rescatados</caption>
+            <div class="tabla-contenedor">
 
-                <thead>
-                    <tr>
-                        <th scope="col">Código</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Categoría</th>
-                        <th scope="col">Urgencia</th>
-                        <th scope="col">Estado</th>
-                    </tr>
-                </thead>
+                <table>
+                    <caption>Registro de animales rescatados</caption>
 
-                <tbody>
-                    <tr>
-                        <td>RES-001</td>
-                        <td>Manchitas</td>
-                        <td>Perro</td>
-                        <td>Media</td>
-                        <td>En tratamiento</td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Urgencia</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
 
-                    <tr>
-                        <td>RES-002</td>
-                        <td>Luna</td>
-                        <td>Gato</td>
-                        <td>Baja</td>
-                        <td>En adopción</td>
-                    </tr>
+                    <tbody id="tablaAnimales">
+                    </tbody>
 
-                    <tr>
-                        <td>RES-003</td>
-                        <td>Copito</td>
-                        <td>Fauna silvestre</td>
-                        <td>Alta</td>
-                        <td>Atención veterinaria</td>
-                    </tr>
-                </tbody>
+                </table>
 
-            </table>
+            </div>
+
+            <p id="mensajeVacio" class="alerta alerta-info"
+               style="display:none;">
+                No existen animales registrados actualmente.
+            </p>
+
         </section>
 
-        <section>
+        <section class="seccion">
+
             <h2>Seguimiento de los animales</h2>
 
-            <article>
-                <h3>Estados de los casos</h3>
+            <h3>Estados de los casos</h3>
 
-                <ul>
-                    <li>Rescatado.</li>
-                    <li>En tratamiento.</li>
-                    <li>En adopción.</li>
-                    <li>Adoptado.</li>
-                </ul>
-            </article>
+            <ul>
+                <li>Rescatado.</li>
+                <li>En evaluación.</li>
+                <li>En tratamiento.</li>
+                <li>En adopción.</li>
+                <li>Adoptado.</li>
+            </ul>
 
         </section>
 
     </main>
 
-    <footer>
+    <footer class="pie">
         <p>Contacto: contacto@refugiorescate.example</p>
         <p>© 2026 Sistema de Control de Rescate y Adopción Animal.</p>
+        <p>Todos los animales merecen una segunda oportunidad.</p>
     </footer>
+
+    <script>
+
+        let animales = JSON.parse(
+            localStorage.getItem("animalesRescatados") || "[]"
+        );
+
+        const tabla = document.getElementById("tablaAnimales");
+        const mensajeVacio = document.getElementById("mensajeVacio");
+
+        function guardarAnimales() {
+            localStorage.setItem(
+                "animalesRescatados",
+                JSON.stringify(animales)
+            );
+        }
+
+        function mostrarAnimales() {
+
+            tabla.innerHTML = "";
+
+            mensajeVacio.style.display =
+                animales.length === 0 ? "block" : "none";
+
+            animales.forEach((animal, indice) => {
+
+                const fila = document.createElement("tr");
+
+                const codigo = document.createElement("td");
+                codigo.textContent = "RES-" + String(indice + 1).padStart(3, "0");
+
+                const nombre = document.createElement("td");
+                nombre.textContent = animal.nombre;
+
+                const categoria = document.createElement("td");
+
+                const categorias = {
+                    perro: "Perro",
+                    gato: "Gato",
+                    fauna: "Fauna silvestre"
+                };
+
+                categoria.textContent =
+                    categorias[animal.categoria] || animal.categoria;
+
+                const urgencia = document.createElement("td");
+                urgencia.textContent = animal.urgencia;
+
+                const estado = document.createElement("td");
+                estado.textContent = animal.estado;
+
+                const acciones = document.createElement("td");
+
+                const botonEditar = document.createElement("button");
+                botonEditar.textContent = "Editar";
+                botonEditar.className = "btn btn-secundario";
+
+                botonEditar.addEventListener("click", () => {
+                    editarAnimal(indice);
+                });
+
+                const botonEliminar = document.createElement("button");
+                botonEliminar.textContent = "Eliminar";
+                botonEliminar.className = "btn btn-peligro";
+
+                botonEliminar.addEventListener("click", () => {
+                    eliminarAnimal(indice);
+                });
+
+                acciones.appendChild(botonEditar);
+                acciones.appendChild(botonEliminar);
+
+                fila.appendChild(codigo);
+                fila.appendChild(nombre);
+                fila.appendChild(categoria);
+                fila.appendChild(urgencia);
+                fila.appendChild(estado);
+                fila.appendChild(acciones);
+
+                tabla.appendChild(fila);
+
+            });
+        }
+
+        function editarAnimal(indice) {
+
+            const nuevoNombre = prompt(
+                "Ingrese el nuevo nombre del animal:",
+                animales[indice].nombre
+            );
+
+            if (nuevoNombre === null) return;
+
+            if (nuevoNombre.trim() === "") {
+                alert("El nombre no puede estar vacío.");
+                return;
+            }
+
+            animales[indice].nombre = nuevoNombre.trim();
+
+            const nuevoEstado = prompt(
+                "Ingrese el nuevo estado del animal:",
+                animales[indice].estado
+            );
+
+            if (nuevoEstado !== null && nuevoEstado.trim() !== "") {
+                animales[indice].estado = nuevoEstado.trim();
+            }
+
+            guardarAnimales();
+            mostrarAnimales();
+
+            alert("Registro actualizado correctamente.");
+        }
+
+        function eliminarAnimal(indice) {
+
+            const confirmar = confirm(
+                "¿Está seguro de eliminar este registro?"
+            );
+
+            if (confirmar) {
+
+                animales.splice(indice, 1);
+
+                guardarAnimales();
+                mostrarAnimales();
+
+                alert("Registro eliminado correctamente.");
+            }
+        }
+
+        mostrarAnimales();
+
+    </script>
 
 </body>
 </html>
