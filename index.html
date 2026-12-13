@@ -1,17 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard del Sistema de Control de Rescate y Adopción Animal">
-
-    <title>Dashboard - Rescate Animal</title>
-
+    <title>Dashboard - Sistema de Control de Rescate y Adopción Animal</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <header class="encabezado">
@@ -19,7 +13,7 @@
         <p>Panel principal de gestión de animales rescatados</p>
     </header>
 
-    <nav aria-label="Navegación principal">
+    <nav>
         <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="reportar.html">Reportar rescate</a></li>
@@ -28,120 +22,81 @@
     </nav>
 
     <main class="contenedor">
-
+        <!-- Sección de Bienvenida -->
         <section class="seccion">
             <h2>Dashboard principal</h2>
-            <p>
-                Bienvenido al sistema de gestión de rescate y adopción animal.
-                Desde este panel puedes consultar los registros y gestionar
-                los animales rescatados.
-            </p>
+            <p>Bienvenido al sistema de gestión de rescate y adopción animal. Desde este panel puedes consultar los registros y gestionar los animales rescatados.</p>
         </section>
 
-        <section>
+        <!-- Sección de Estadísticas (CSS Grid) -->
+        <section class="seccion">
             <h2>Resumen de animales</h2>
-
             <div class="dashboard-grid">
-
                 <article class="estadistica">
                     <h3>Animales rescatados</h3>
-                    <p id="totalRescatados">0</p>
+                    <p id="total-rescatados">1</p>
                 </article>
-
                 <article class="estadistica">
                     <h3>En tratamiento</h3>
-                    <p id="totalTratamiento">0</p>
+                    <p id="total-tratamiento">0</p>
                 </article>
-
                 <article class="estadistica">
                     <h3>En adopción</h3>
-                    <p id="totalAdopcion">0</p>
+                    <p id="total-adopcion">0</p>
                 </article>
-
             </div>
         </section>
 
+        <!-- Sección de Animales Destacados -->
         <section class="seccion">
-
             <h2>Animales destacados</h2>
-
             <div class="contenedor-tarjetas">
-
                 <article class="card">
-                    <img src="assets/img/Max.jpg" alt="Perro Max rescatado">
+                    <img src="assets/img/Max.jpg" alt="Perro rescatado llamado Max">
                     <div class="card-contenido">
-                        <span class="badge badge-alta">Urgencia alta</span>
-                        <h3>Max - Perro</h3>
-                        <p><strong>Estado:</strong> Rescatado</p>
-                        <p>Animal que necesita atención veterinaria.</p>
+                        <span class="badge badge-alta">Urgencia Alta</span>
+                        <h3>Max</h3>
+                        <p><strong>Categoría:</strong> Perro</p>
+                        <p><strong>Estado:</strong> En evaluación veterinaria.</p>
                     </div>
                 </article>
 
                 <article class="card">
-                    <img src="assets/img/Luna.jpg" alt="Gata Luna rescatada">
+                    <img src="assets/img/Luna.jpg" alt="Gata rescatada llamada Luna">
                     <div class="card-contenido">
-                        <span class="badge badge-media">Urgencia media</span>
-                        <h3>Luna - Gata</h3>
-                        <p><strong>Estado:</strong> En tratamiento</p>
-                        <p>Se encuentra bajo supervisión veterinaria.</p>
+                        <span class="badge badge-media">Urgencia Media</span>
+                        <h3>Luna</h3>
+                        <p><strong>Categoría:</strong> Gato</p>
+                        <p><strong>Estado:</strong> En recuperación nutricional.</p>
                     </div>
                 </article>
 
                 <article class="card">
-                    <img src="assets/img/Toby.jpg" alt="Perro Toby rescatado">
+                    <img src="assets/img/Toby.jpg" alt="Perro rescatado llamado Toby">
                     <div class="card-contenido">
-                        <span class="badge badge-baja">Urgencia baja</span>
-                        <h3>Toby - Perro</h3>
-                        <p><strong>Estado:</strong> En adopción</p>
-                        <p>Se encuentra preparado para encontrar un hogar.</p>
+                        <span class="badge badge-baja">Urgencia Baja</span>
+                        <h3>Toby</h3>
+                        <p><strong>Categoría:</strong> Perro</p>
+                        <p><strong>Estado:</strong> Listo para adopción responsable.</p>
                     </div>
                 </article>
-
             </div>
-
         </section>
 
+        <!-- Sección de Acciones Rápidas (Corregida para W3C: enlaces con clase de botón, sin <button> adentro) -->
         <section class="seccion">
-            <h2>Acciones del sistema</h2>
-
-            <p>Selecciona la operación que deseas realizar.</p>
-
-            <p>
-                <a href="reportar.html">
-                    <button type="button" class="btn btn-primario">
-                        Registrar nuevo rescate
-                    </button>
-                </a>
-
-                <a href="rescates.html">
-                    <button type="button" class="btn btn-secundario">
-                        Consultar rescates
-                    </button>
-                </a>
-            </p>
+            <h2>Acciones rápidas</h2>
+            <p>Selecciona una opción para registrar un nuevo caso o consultar el listado completo:</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 15px;">
+                <a href="reportar.html" class="btn btn-primario">Reportar nuevo rescate</a>
+                <a href="rescates.html" class="btn btn-secundario">Ver listado de rescates</a>
+            </div>
         </section>
-
     </main>
 
     <footer class="pie">
-        <p>Sistema de Control de Rescate y Adopción Animal</p>
-        <p>Universidad Técnica de Manabí - 2026</p>
+        <p>&copy; 2026 Sistema de Control de Rescate y Adopción Animal - UTM</p>
     </footer>
-
-    <script>
-        const animales = JSON.parse(
-            localStorage.getItem("animalesRescatados") || "[]"
-        );
-
-        document.getElementById("totalRescatados").textContent =
-            animales.length;
-
-        document.getElementById("totalTratamiento").textContent =
-            animales.filter(a => a.estado === "En tratamiento").length;
-
-        document.getElementById("totalAdopcion").textContent =
-            animales.filter(a => a.estado === "En adopción").length;
-    </script>
 
 </body>
 </html>
